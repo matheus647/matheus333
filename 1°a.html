@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Caju & Co. - Soluções sustentáveis a partir do caju. Nada se perde, tudo se transforma.">
+    <title>Caju & Co. - Do pé ao prato, sem desperdício</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* CSS Variables - Design Tokens */
+:root {
+    /* Colors */
+    --terra-1: #2E2A22;
+    --terra-2: #4A453B;
+    --verde-1: #2E6B3A;
+    --verde-2: #4A8C55;
+    --laranja-caju: #E07A3C;
+    --laranja-claro: #F0B27A;
+    --areia: #F6EBD9;
+    --areia-claro: #FCF7F0;
+    --branco: #FFFFFF;
+    --preto: #000000;
+    --cinza: #6D6D6D;
+    --cinza-claro: #E0E0E0;
+    
+    /* Typography */
+    --font-sans: 'Montserrat', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-xxl: 4rem;
+    
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-round: 50%;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Base Styles */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    color: var(--terra-1);
+    background-color: var(--areia-claro);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+}
+
+a {
+    color: var(--verde-1);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--laranja-caju);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul, ol {
+    padding-left: var(--space-md);
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    background: none;
+}
+
+/* Utility Classes */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--verde-1);
+    color: white;
+    padding: var(--space-xs) var(--space-sm);
+    z-index: 100;
+    transition: top var(--transition-medium);
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-align: center;
+    transition: all var(--transition-medium);
+}
+
+.btn-primary {
+    background-color: var(--laranja-caju);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--laranja-claro);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+    background-color: var(--verde-1);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: var(--verde-2);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--laranja-caju);
+    color: var(--laranja-caju);
+}
+
+.btn-outline:hover {
+    background-color: var(--laranja-caju);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--branco);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: all var(--transition-medium);
+}
+
+.header.scrolled {
+    box-shadow: var(--shadow-md);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo img {
+    height: 180px;
+    width: auto;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    width: 30px;
+    height: 24px;
+    position: relative;
+    z-index: 1001;
+}
+
+.menu-toggle__bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--terra-1);
+    position: absolute;
+    left: 0;
+    transition: all var(--transition-medium);
+}
+
+.menu-toggle__bar:nth-child(1) {
+    top: 0;
+}
+
+.menu-toggle__bar:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.menu-toggle__bar:nth-child(3) {
+    bottom: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+.primary-navigation ul {
+    display: flex;
+    list-style: none;
+    gap: var(--space-md);
+}
+
+.primary-navigation a {
+    color: var(--terra-1);
+    font-weight: 500;
+    padding: var(--space-xs) 0;
+    position: relative;
+}
+
+.primary-navigation a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--laranja-caju);
+    transition: width var(--transition-medium);
+}
+
+.primary-navigation a:hover::after,
+.primary-navigation a.active::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    padding-top: 100px;
+    padding-bottom: var(--space-xl);
+    background-color: var(--areia);
+}
+
+.hero .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.hero-content {
+    order: 2;
+    text-align: center;
+}
+
+.hero-image {
+    order: 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+    color: var(--terra-1);
+}
+
+.hero .subtitle {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-md);
+    color: var(--terra-2);
+}
+
+.cta-group {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Our Idea Section */
+.our-idea {
+    padding: var(--space-xl) 0;
+    background-color: var(--branco);
+}
+
+.section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    color: var(--terra-1);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--laranja-caju);
+    margin: var(--space-sm) auto 0;
+}
+
+.idea-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.idea-item {
+    text-align: center;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.idea-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.idea-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--space-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--areia);
+    border-radius: var(--radius-round);
+    color: var(--laranja-caju);
+}
+
+.idea-item h3 {
+    color: var(--verde-1);
+    margin-bottom: var(--space-xs);
+}
+
+.quote {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-md);
+    border-left: 4px solid var(--laranja-caju);
+    background-color: var(--areia);
+    font-style: italic;
+    position: relative;
+}
+
+.quote::before {
+    content: '"';
+    font-size: 4rem;
+    color: var(--laranja-caju);
+    opacity: 0.2;
+    position: absolute;
+    top: -20px;
+    left: 10px;
+}
+
+.quote footer {
+    margin-top: var(--space-sm);
+    font-weight: 600;
+    font-style: normal;
+    color: var(--terra-2);
+}
+
+/* Featured Products */
+.featured-products {
+    padding: var(--space-xl) 0;
+    background-color: var(--areia-claro);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+}
+
+.product-card {
+    background-color: var(--branco);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-content {
+    padding: var(--space-md);
+}
+
+.product-content h3 {
+    color: var(--verde-1);
+    margin-bottom: var(--space-sm);
+}
+
+.product-benefits {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: var(--space-md);
+}
+
+.product-benefits li {
+    position: relative;
+    padding-left: var(--space-md);
+    margin-bottom: var(--space-xs);
+}
+
+.product-benefits li::before {
+    content: '•';
+    color: var(--laranja-caju);
+    position: absolute;
+    left: 0;
+}
+
+/* Bagaço Section */
+.bagaco-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--branco);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.badge {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-sm);
+    background-color: var(--verde-1);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.bagaco-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+}
+
+.bagaco-image {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.bagaco-image img {
+    width: 100%;
+    height: auto;
+}
+
+.bagaco-text h3 {
+    color: var(--verde-1);
+    margin-bottom: var(--space-md);
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+.step {
+    text-align: center;
+    padding: var(--space-md);
+    background-color: var(--areia);
+    border-radius: var(--radius-md);
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background-color: var(--laranja-caju);
+    color: white;
+    border-radius: var(--radius-round);
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+}
+
+.step h4 {
+    color: var(--terra-1);
+    margin-bottom: var(--space-xs);
+}
+
+.use-cases h3 {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+    color: var(--terra-1);
+}
+
+.use-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    text-align: center;
+}
+
+.use-case {
+    padding: var(--space-md);
+    background-color: var(--areia);
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-medium);
+}
+
+.use-case:hover {
+    transform: translateY(-5px);
+}
+
+.use-case svg {
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--space-sm);
+    color: var(--laranja-caju);
+}
+
+/* Recipes Section */
+.recipes-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--areia-claro);
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto var(--space-xl);
+    color: var(--terra-2);
+}
+
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+}
+
+.recipe-card {
+    background-color: var(--branco);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.recipe-image {
+    height: 180px;
+    overflow: hidden;
+}
+
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.recipe-card:hover .recipe-image img {
+    transform: scale(1.05);
+}
+
+.recipe-content {
+    padding: var(--space-md);
+}
+
+.recipe-content h3 {
+    color: var(--verde-1);
+    margin-bottom: var(--space-xs);
+}
+
+.recipe-desc {
+    color: var(--terra-2);
+    margin-bottom: var(--space-md);
+    font-size: 0.875rem;
+}
+
+/* Sustainability Section */
+.sustainability-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--branco);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-lg);
+    margin-bottom: var(--space-xl);
+}
+
+.metric-item {
+    text-align: center;
+    padding: var(--space-md);
+    background-color: var(--areia);
+    border-radius: var(--radius-md);
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--laranja-caju);
+    margin-bottom: var(--space-xs);
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: var(--terra-2);
+}
+
+.infographic {
+    max-width: 400px;
+    margin: 0 auto var(--space-xl);
+}
+
+.circular-infographic {
+    width: 100%;
+    height: auto;
+}
+
+.infographic-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    fill: var(--terra-1);
+}
+
+.infographic-percent {
+    font-family: var(--font-sans);
+    font-size: 2rem;
+    font-weight: 700;
+    fill: var(--verde-1);
+}
+
+.infographic-label {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    fill: var(--terra-2);
+}
+
+.sustainability-text {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sustainability-text p {
+    margin-bottom: var(--space-md);
+}
+
+/* Research Section */
+.research-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--areia);
+}
+
+.research-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.research-content p {
+    margin-bottom: var(--space-xl);
+    font-style: italic;
+    position: relative;
+}
+
+.research-form {
+    background-color: var(--branco);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+    margin-bottom: var(--space-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-weight: 500;
+    color: var(--terra-1);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--cinza-claro);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--laranja-caju);
+}
+
+.form-group input[type="file"] {
+    padding: var(--space-xs) 0;
+    border: none;
+}
+
+/* Commercial Section */
+.commercial-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--branco);
+}
+
+.commercial-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+}
+
+.commercial-form {
+    order: 2;
+}
+
+.commercial-info {
+    order: 1;
+}
+
+.benefits-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: var(--space-lg);
+}
+
+.benefits-list li {
+    position: relative;
+    padding-left: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+.benefits-list li::before {
+    content: '✓';
+    color: var(--laranja-caju);
+    position: absolute;
+    left: 0;
+}
+
+.testimonial {
+    background-color: var(--areia);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+}
+
+.testimonial blockquote {
+    font-style: italic;
+    margin-bottom: var(--space-sm);
+}
+
+.testimonial footer {
+    font-weight: 600;
+    text-align: right;
+}
+
+/* About Section */
+.about-section {
+    padding: var(--space-xl) 0;
+    background-color: var(--areia-claro);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+}
+
+.about-text {
+    order: 2;
+}
+
+.about-image {
+    order: 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+}
+
+.team {
+    margin-top: var(--space-lg);
+}
+
+.team h4 {
+    margin-bottom: var(--space-md);
+    color: var(--terra-1);
+}
+
+.team-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+}
+
+.member {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.member-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-round);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-info h5 {
+    color: var(--verde-1);
+    margin-bottom: 2px;
+}
+
+.member-info p {
+    font-size: 0.875rem;
+    color: var(--terra-2);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--terra-1);
+    color: var(--areia-claro);
+    padding: var(--space-xl) 0 var(--space-md);
+}
+
+.footer a {
+    color: var(--areia-claro);
+}
+
+.footer a:hover {
+    color: var(--laranja-caju);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+}
+
+.footer-logo {
+    margin-bottom: var(--space-sm);
+}
+
+.footer-about p {
+    margin-bottom: var(--space-sm);
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-newsletter h4 {
+    color: var(--laranja-caju);
+    margin-bottom: var(--space-md);
+    font-family: var(--font-sans);
+}
+
+.footer-links ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.footer-links li {
+    margin-bottom: var(--space-xs);
+}
+
+.address p {
+    margin-bottom: var(--space-xs);
+}
+
+.newsletter-form {
+    margin-bottom: var(--space-md);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-round);
+    transition: background-color var(--transition-fast);
+}
+
+.social-links a:hover {
+    background-color: var(--laranja-caju);
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--space-md);
+    text-align: center;
+}
+
+.footer-nav ul {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-medium);
+}
+
+.modal[aria-hidden="false"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.modal-content {
+    position: relative;
+    z-index: 2;
+    background-color: var(--branco);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    font-size: 1.5rem;
+    line-height: 1;
+    background: none;
+    color: var(--terra-1);
+}
+
+.modal-body {
+    padding: var(--space-md) 0;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    background-color: var(--verde-1);
+    color: white;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all var(--transition-medium);
+    z-index: 3000;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Responsive Styles */
+@media (min-width: 768px) {
+    .hero .container {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .hero-content {
+        order: 1;
+        flex: 1;
+        text-align: left;
+    }
+    
+    .hero-image {
+        order: 2;
+        flex: 1;
+    }
+    
+    .cta-group {
+        justify-content: flex-start;
+    }
+    
+    .bagaco-content {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .commercial-content {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .commercial-form {
+        order: 1;
+    }
+    
+    .commercial-info {
+        order: 2;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .about-text {
+        order: 1;
+    }
+    
+    .about-image {
+        order: 2;
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .menu-toggle {
+        display: block;
+    }
+    
+    .primary-navigation {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--branco);
+        box-shadow: var(--shadow-lg);
+        transition: right var(--transition-medium);
+        z-index: 1000;
+        padding: var(--space-xxl) var(--space-lg) var(--space-lg);
+        overflow-y: auto;
+    }
+    
+    .primary-navigation[data-visible="true"] {
+        right: 0;
+    }
+    
+    .primary-navigation ul {
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero .subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn var(--transition-slow) forwards;
+}
+
+.slide-up {
+    animation: slideUp var(--transition-medium) forwards;
+}
+    </style>
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Caju Real - Nada se perde, tudo se transforma">
+    <meta property="og:description" content="Da castanha à terra — soluções sustentáveis, saborosas e cheias de propósito.">
+    <meta property="og:image" content="assets/og-image.jpg">
+    <meta property="og:url" content="https://cajuco.com">
+    <meta property="og:type" content="website">
+</head>
+<body>
+    <!-- Skip to Content Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Pular para conteúdo principal</a>
+    
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="Imagem_do_WhatsApp_de_2025-11-13_à_s__20.05.58_9802185c-removebg-preview.png" alt="Caju & Co. - Logo" width="120" height="40">
+            </a>
+            <!--quebra de linhaas destaque-->
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+                <span class="menu-toggle__bar"></span>
+            </button>
+            <!--navegação principal-->
+            <nav class="primary-navigation" id="primary-navigation">
+                <ul>
+                    <li><a href="#inicio" class="active">Início</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#bagaco">Bagaço</a></li>
+                    <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+                    <li><a href="#receitas">Receitas</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Caju Real — nada se perde, tudo se transforma.</h1>
+                    <p class="subtitle">Da castanha à terra — soluções sustentáveis, saborosas e cheias de propósito.</p>
+                    <div class="cta-group">
+                        <a href="#produtos" class="btn btn-primary">Conheça os produtos</a>
+                        <a href="#contato" class="btn btn-secondary">Quero amostra</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://www.angocaju.com/wp-content/uploads/2018/12/Caju-na-mesa-Angocaju.jpg" alt="Caju fresco com folhas verdes" loading="lazy" width="600" height="400">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Idea Section -->
+        <section class="our-idea">
+            <div class="container">
+                <h2 class="section-title">Nossa ideia é simples: aproveitar tudo</h2>
+                <div class="idea-grid">
+                    <div class="idea-item">
+                        <div class="idea-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Castanha</h3>
+                        <p>Premium, torrada com cuidado, sem aditivos.</p>
+                    </div>
+                    <div class="idea-item">
+                        <div class="idea-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 12.08V12a10 10 0 1 0-5.93 9.14"></path>
+                                <path d="M22 4L12 14.01l-3-3"></path>
+                            </svg>
+                        </div>
+                        <h3>Fruta</h3>
+                        <p>Sucos e polpas naturais, sem conservantes.</p>
+                    </div>
+                    <div class="idea-item">
+                        <div class="idea-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Bagaço</h3>
+                        <p>Molho de Caju e hambúrguer vegano nutritivo.</p>
+                    </div>
+            
+        </section>
+        
+        <!-- Featured Products -->
+        <section id="produtos" class="featured-products">
+            <div class="container">
+                <h2 class="section-title">Produtos em destaque</h2>
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://www.capitalmudas.com.br/uploads/fornecedores/2019/06/castanha-do-para.jpg" alt="Castanha de caju premium" loading="lazy" width="300" height="200">
+                        </div>
+                        <div class="product-content">
+                            <h3>Castanha Premium</h3>
+                            <ul class="product-benefits">
+                                <li>Torra artesanal</li>
+                                <li>Sem conservantes</li>
+                                <li>Embalagem sustentável</li>
+                            </ul>
+                            <button class="btn btn-outline product-detail-btn" data-product="1">Ver detalhes</button>
+                        </div>
+                    </article>
+                    
+                    <!-- Product 2 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://novo.tropfruit.com.br/tropfruit/wp-content/uploads/2020/03/cropped-suco-de-caju.jpg" alt="Polpa de caju congelada" loading="lazy" width="300" height="200">
+                        </div>
+                        <div class="product-content">
+                            <h3>Polpa de Caju</h3>
+                            <ul class="product-benefits">
+                                <li>100% natural</li>
+                                <li>Sem adição de açúcar</li>
+                                <li>Pronta para vitaminas</li>
+                            </ul>
+                            <button class="btn btn-outline product-detail-btn" data-product="2">Ver detalhes</button>
+                        </div>
+                    </article>
+                    
+                    <!-- Product 3 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://cntfeed-pp-as-ne.azurewebsites.net/media/gq1g2ifu/molho-de-caril-e-caju.png?center=0.90978259986624022,0.50078606357347288&mode=crop&width=826&height=620&rnd=133062705496800000&format=webp"" alt="Adubo orgânico de bagaço de caju" loading="lazy" width="300" height="200">
+                        </div>
+                        <div class="product-content">
+                            <h3>Molho de Castanha</h3>
+                            <ul class="product-benefits">
+                                <li>Rico em nutrientes</li>
+                                <li>Produção circular</li>
+                            </ul>
+                            <button class="btn btn-outline product-detail-btn" data-product="3">Ver detalhes</button>
+                        </div>
+                    </article>
+                    
+                    <!-- Product 4 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://www.receiteria.com.br/wp-content/uploads/hamburguer-vegetariano-de-soja-1-730x480.jpg" alt="Hambúrguer vegano de bagaço de caju" loading="lazy" width="300" height="200">
+                        </div>
+                        <div class="product-content">
+                            <h3>Hambúrguer Vegano</h3>
+                            <ul class="product-benefits">
+                                <li>Alta proteína</li>
+                                <li>Fibras naturais</li>
+                                <li>Sabor único</li>
+                            </ul>
+                            <button class="btn btn-outline product-detail-btn" data-product="4">Ver detalhes</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bagaço Section -->
+        <section id="bagaco" class="bagaco-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">O poder do bagaço</h2>
+                 
+                </div>
+                
+                <div class="bagaco-content">
+                    <div class="bagaco-image">
+                        <img src="https://canalambiental.s3-sa-east-1.amazonaws.com/wp-content/uploads/2023/09/Bagaco_Caju_Producao_Hidrogenio_UFC.jpg" alt="Processo de transformação do bagaço de caju" loading="lazy" width="500" height="350">
+                    </div>
+                    <div class="bagaco-text">
+                        <h3>Do resíduo ao recurso</h3>
+                        <p>O bagaço do caju, antes descartado, agora vira adubo rico em nutrientes e hambúrgueres veganos cheios de proteína e fibra.</p>
+                        
+                        <div class="process-steps">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <h4>Coleta</h4>
+                                <p>Bagaço fresco da produção de sucos.</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <h4>Processamento</h4>
+                                <p>Secagem e tratamento adequados.</p>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <h4>Transformação</h4>
+                                <p>Receitas ou ingrediente nutritivo.</p>
+                            </div>
+                        </div>
+                        
+                        <a href="#contato" class="btn btn-primary">Quero saber mais</a>
+                    </div>
+                </div>
+                <!--biblioteca de ferramentas -->
+             
+                        <div class="use-case">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 12.08V12a10 10 0 1 0-5.93 9.14"></path>
+                                <path d="M22 4L12 14.01l-3-3"></path>
+                            </svg>
+                            <p>Ingrediente para alimentos veganos</p>
+                        </div>
+                        <div class="use-case">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <p>Matéria-prima para cosméticos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Recipes Section -->
+        <section id="receitas" class="recipes-section">
+            <div class="container">
+                <h2 class="section-title">Receitas & Uso</h2>
+                <p class="section-subtitle">Inspiração para aproveitar nossos produtos no dia a dia</p>
+                
+                <div class="recipes-grid">
+                    <article class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.jytKFYV1ss_4JmyXH7GIPgHaE7?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Hambúrguer vegano de bagaço de caju" loading="lazy" width="300" height="200">
+                        </div>
+                        <div class="recipe-content">
+                            <h3>Hambúrguer Vegano</h3>
+                            <p class="recipe-desc">Delicioso e nutritivo, feito com bagaço de caju.</p>
+                            <button class="btn btn-outline download-recipe" data-recipe="hamburguer">Baixar receita</button>
+                        </div>
+                    </article>
+                    
+                    <article class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://www.cajuinasaogeraldo.com.br/wp-content/uploads/2022/10/onde-encontrar-cajuina-sao-geraldo.jpg" alt="Suco de caju natural" loading="lazy" width="300" height="200">
+                        </div>
+                        <div class="recipe-content">
+                            <h3>Refrigerante</h3>
+                            <p class="recipe-desc">Refrescante e revigorante.</p>
+                            <button class="btn btn-outline download-recipe" data-recipe="suco">Baixar receita</button>
+                        </div>
+                    </article>
+                    
+                    <article class="recipe-card">
+                        <div class="recipe-image">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.J5MB8Mu_9qrd-95JSdy94wHaEC?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Molho de castanha " loading="lazy" width="300" height="200">
+                        </div>
+                        <div class="recipe-content">
+                            <h3>Molho de Castanha</h3>
+                            <p class="recipe-desc">Cremoso e leve, perfeito para o verão.</p>
+                            <button class="btn btn-outline download-recipe" data-recipe="mousse">Baixar receita</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sustainability Section -->
+        <section id="sustentabilidade" class="sustainability-section">
+            <div class="container">
+                <h2 class="section-title">Sustentabilidade em números</h2>
+                <p class="section-subtitle">Nossa contribuição para a economia circular</p>
+                
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-value" id="metric1">0</div>
+                        <div class="metric-label">kg de bagaço transformado/mês</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="metric2">0</div>
+                        <div class="metric-label">litros de água economizados</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-value" id="metric3">0</div>
+                        <div class="metric-label">toneladas de CO2 compensadas</div>
+                    </div>
+                </div>
+                
+                <div class="infographic">
+                    <svg viewBox="0 0 400 200" class="circular-infographic">
+                        <!-- SVG content would go here -->
+                        <text x="200" y="30" text-anchor="middle" class="infographic-title">Ciclo do Caju</text>
+                        <circle cx="200" cy="120" r="80" stroke="#2E6B3A" stroke-width="15" fill="none" stroke-dasharray="251.2, 251.2" stroke-dashoffset="0"></circle>
+                        <text x="200" y="120" text-anchor="middle" class="infographic-percent">100%</text>
+                        <text x="200" y="150" text-anchor="middle" class="infographic-label">aproveitamento</text>
+                    </svg>
+                </div>
+                
+                <div class="sustainability-text">
+                    <p>Cada parte do caju tem um destino útil em nosso processo. Trabalhamos com agricultores locais para fechar o ciclo de forma responsável.</p>
+                    <a href="#sobre" class="btn btn-outline">Nosso processo</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Research Section -->
+        <section class="research-section">
+            <div class="container">
+                <h2 class="section-title">Pesquisa & Histórico</h2>
+                <div class="research-content">
+                    <p>"está investigando usos anteriores do bagaço — queremos inovar, não reinventar. Se você tem estudos/casos, envie aqui."</p>
+                    
+                    <form class="research-form">
+                        <div class="form-group">
+                            <label for="research-name">Seu nome</label>
+                            <input type="text" id="research-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="research-email">Email</label>
+                            <input type="email" id="research-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="research-file">Enviar arquivo (PDF, DOC)</label>
+                            <input type="file" id="research-file" name="file" accept=".pdf,.doc,.docx">
+                        </div>
+                        <div class="form-group">
+                            <label for="research-link">Ou cole um link</label>
+                            <input type="url" id="research-link" name="link" placeholder="https://">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar pesquisa</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Commercial Section -->
+        <section id="contato" class="commercial-section">
+            <div class="container">
+                <h2 class="section-title">Parcerias comerciais</h2>
+                <p class="section-subtitle">Restaurantes, lojas e agricultores — vamos trabalhar juntos</p>
+                
+                <div class="commercial-content">
+                    <div class="commercial-form">
+                        <form id="b2b-form">
+                            <div class="form-group">
+                                <label for="b2b-name">Nome completo*</label>
+                                <input type="text" id="b2b-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="b2b-company">Empresa/Organização*</label>
+                                <input type="text" id="b2b-company" name="company" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="b2b-email">Email*</label>
+                                <input type="email" id="b2b-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="b2b-phone">Telefone</label>
+                                <input type="tel" id="b2b-phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="b2b-interest">Interesse principal*</label>
+                                <select id="b2b-interest" name="interest" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="castanha">Castanha de Caju</option>
+                                    <option value="polpa">Polpa/Suco</option>
+                                    <option value="hamburguer">Hambúrguer Vegano</option>
+                                    <option value="adubo">Adubo Orgânico</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="b2b-message">Mensagem</label>
+                                <textarea id="b2b-message" name="message" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="b2b-csv">Enviar lista de produtos (CSV opcional)</label>
+                                <input type="file" id="b2b-csv" name="csv" accept=".csv">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Enviar proposta</button>
+                        </form>
+                    </div>
+                    <div class="commercial-info">
+                        <h3>Por que ser nosso parceiro?</h3>
+                        <ul class="benefits-list">
+                            <li>Produtos exclusivos e sustentáveis</li>
+                            <li>Preços competitivos para parceiros</li>
+                            <li>Material de marketing e suporte</li>
+                            <li>Entregas regulares e confiáveis</li>
+                        </ul>
+                        
+                        <div class="testimonial">
+                            <blockquote>
+                                <p>"Os hambúrgueres veganos da Caju & Co. foram um sucesso no nosso restaurante. Os clientes adoram o sabor único e a proposta sustentável."</p>
+                                <footer>— Carla, chef do Restaurante Verde</footer>
+                            </blockquote>
+                        </div>
+                        
+                        <a href="#produtos" class="btn btn-outline">Ver todos produtos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="sobre" class="about-section">
+            <div class="container">
+                <h2 class="section-title">Sobre nós</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Caju: do pé ao prato, sem desperdício</h3>
+                        <p>Nascemos da observação de que o caju é muito mais que sua castanha. A fruta e seu bagaço são ricos e subutilizados. Criamos processos que transformam o que seria lixo em produtos de valor.</p>
+                        <p>Somos uma equipe pequena e dedicada, com agricultores, pesquisadores e chefs trabalhando juntos. Sem viagem — só solução.</p>
+                        
+                        <div class="team">
+                            <h4></h4>
+                            <div class="team-members">
+                                
+                                <div class="member">
+                                    <div class="member-photo">
+                                        <img src="Imagem_do_WhatsApp_de_2025-11-13_à_s__20.05.58_9802185c-removebg-preview.png" alt="." loading="lazy" width="80" height="80">
+                                    </div>
+                                    <div class="member-info">
+                                        <h5></h5>
+                                        <p></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiFsfApdkpN9ePIlq2iwCw0AUytdFoTS_qR7Apj6jIBcyULEWm7Ietc_khixwDZXobRn7LgC1g26yEm8HeX6uof0FyN9oa80QUDRBZcSgBBeQTa10A8MmC3WOsU2wpd9Scz-GWMdIJUMjZd/s1600/Figura+2-14.jpg" alt="Processo de produção da Caju Real" loading="lazy" width="500" height="350">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiFsfApdkpN9ePIlq2iwCw0AUytdFoTS_qR7Apj6jIBcyULEWm7Ietc_khixwDZXobRn7LgC1g26yEm8HeX6uof0FyN9oa80QUDRBZcSgBBeQTa10A8MmC3WOsU2wpd9Scz-GWMdIJUMjZd/s1600/Figura+2-14.jpg" alt="Caju & Co. - Logo" width="120" height="40" class="footer-logo">
+                    <p>Nada se perde, tudo se transforma.</p>
+                    <p>Da castanha à terra — soluções sustentáveis, saborosas e cheias de propósito.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Links rápidos</h4>
+                    <ul>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#bagaco">Sobre o bagaço</a></li>
+                        <li><a href="#receitas">Receitas</a></li>
+                        <li><a href="#sobre">Sobre nós</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <address>
+                        <p>Email: <a href="mailto:ola@cajuco.com">ola@cajuco.com</a></p>
+                        <p>Telefone: <a href="tel:+558399999999">(85) 8124-7496</a></p>
+                        <p>Endereço: Cacimbão dos Teresas, 32 </p>
+                    </address>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Receba novidades e receitas no seu email.</p>
+                    <form class="newsletter-form">
+                        <div class="form-group">
+                            <label for="newsletter-email" class="sr-only">Seu email</label>
+                            <input type="email" id="newsletter-email" placeholder="Seu email" required>
+                        </div>
+                        <button type="submit" class="btn btn-outline">Assinar</button>
+                    </form>
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><svg xmlns="https://www.instagram.com/cajureall" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Caju Real. Todos os direitos reservados.</p>
+                <nav class="footer-nav">
+                    <ul>
+                        <li><a href="#">Política de privacidade</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal" aria-hidden="true" role="dialog">
+        <div class="modal-overlay" tabindex="-1" data-modal-close>
+            <div class="modal-content" role="document">
+                <button class="modal-close" aria-label="Fechar modal" data-modal-close>&times;</button>
+                <div class="modal-body" id="modal-product-content">
+                    <!-- Content will be loaded via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-notification" aria-live="polite"></div>
+    
+    <!-- JavaScript -->
+    <script src="js/app.js" type="module">
+        // app.js - Main JavaScript file for Caju & Co.
+
+// Wait for DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Mobile Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const primaryNav = document.querySelector('.primary-navigation');
+    
+    menuToggle.addEventListener('click', function() {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', !isExpanded);
+        primaryNav.setAttribute('data-visible', !isExpanded);
+    });
+    
+    // Close mobile menu when clicking on a link
+    const navLinks = document.querySelectorAll('.primary-navigation a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            primaryNav.setAttribute('data-visible', 'false');
+        });
+    });
+    
+    // Header scroll effect
+    const header = document.querySelector('.header');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const headerHeight = document.querySelector('.header').offsetHeight;
+                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Product Modal
+    const productModal = document.getElementById('product-modal');
+    const productDetailButtons = document.querySelectorAll('.product-detail-btn');
+    const modalCloseButtons = document.querySelectorAll('[data-modal-close]');
+    
+    // Product data
+    const products = {
+        1: {
+            title: 'Castanha Premium',
+            image: 'assets/castanha-premium.webp',
+            description: 'Nossa castanha de caju premium passa por uma torra artesanal que preserva todos os nutrientes e realça o sabor natural. Perfeita para lanches saudáveis ou como ingrediente em receitas.',
+            benefits: [
+                'Torra artesanal que preserva nutrientes',
+                'Sem conservantes ou aditivos químicos',
+                'Embalagem sustentável e reciclável',
+                'Produzida por cooperativas locais'
+            ],
+            price: 'R$ 25,90 / 200g'
+        },
+        2: {
+            title: 'Polpa de Caju',
+            image: 'assets/polpa-caju.webp',
+            description: 'Polpa 100% natural da fruta do caju, congelada imediatamente após a colheita para preservar o sabor e nutrientes. Ideal para sucos, vitaminas e sobremesas.',
+            benefits: [
+                'Feita com frutas frescas e selecionadas',
+                'Sem adição de açúcar ou conservantes',
+                'Pronta para uso em diversas receitas',
+                'Embalagem prática de 500g'
+            ],
+            price: 'R$ 12,90 / 500g'
+        },
+        3: {
+            title: 'Adubo Orgânico',
+            image: 'assets/adubo-organico.webp',
+            description: 'Adubo produzido a partir do bagaço do caju, rico em nutrientes para suas plantas. Ideal para hortas caseiras, jardins e agricultura orgânica.',
+            benefits: [
+                'Fonte natural de nutrientes para o solo',
+                'Produção 100% circular e sustentável',
+                'Aumenta a retenção de água no solo',
+                'Embalagem biodegradável'
+            ],
+            price: 'R$ 18,90 / 5kg'
+        },
+        4: {
+            title: 'Hambúrguer Vegano',
+            image: 'assets/hamburguer-vegano.webp',
+            description: 'Hambúrguer nutritivo feito com bagaço de caju, rico em proteínas e fibras. Sabor único e textura perfeita para grelhar ou assar.',
+            benefits: [
+                'Alta concentração de proteínas vegetais',
+                'Rico em fibras naturais',
+                'Zero colesterol e baixo teor de gordura',
+                'Embalagem sustentável (2 unidades)'
+            ],
+            price: 'R$ 14,90 / 2 unidades'
+        }
+    };
+    
+    // Open modal with product details
+    productDetailButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const productId = this.getAttribute('data-product');
+            const product = products[productId];
+            
+            if (product) {
+                const modalContent = document.getElementById('modal-product-content');
+                modalContent.innerHTML = `
+                    <div class="modal-product-image">
+                        <img src="${product.image}" alt="${product.title}" loading="lazy">
+                    </div>
+                    <div class="modal-product-info">
+                        <h2>${product.title}</h2>
+                        <p class="modal-product-description">${product.description}</p>
+                        <ul class="modal-product-benefits">
+                            ${product.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+                        </ul>
+                        <div class="modal-product-price">${product.price}</div>
+                        <button class="btn btn-primary" id="add-to-cart">Adicionar ao carrinho</button>
+                    </div>
+                `;
+                
+                // Add event listener to the new button
+                document.getElementById('add-to-cart')?.addEventListener('click', function() {
+                    showToast('Produto adicionado ao carrinho!');
+                    productModal.setAttribute('aria-hidden', 'true');
+                });
+                
+                productModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+    });
+    
+    // Close modal
+    modalCloseButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            productModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        });
+    });
+    
+    // Close modal when clicking outside content
+    productModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+            productModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Toast Notification
+    function showToast(message) {
+        const toast = document.getElementById('toast-notification');
+        toast.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+    
+    // Recipe Download
+    const downloadRecipeButtons = document.querySelectorAll('.download-recipe');
+    downloadRecipeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const recipe = this.getAttribute('data-recipe');
+            showToast(`Receita de ${recipe} será baixada em breve!`);
+            // In a real implementation, this would trigger a PDF download
+        });
+    });
+    
+    // Animated Metrics
+    function animateValue(id, start, end, duration) {
+        const obj = document.getElementById(id);
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+    
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Animate metrics when sustainability section is visible
+                if (entry.target.id === 'sustentabilidade') {
+                    animateValue('metric1', 0, 1200, 2000);
+                    animateValue('metric2', 0, 8500, 2000);
+                    animateValue('metric3', 0, 12, 2000);
+                }
+                
+                // Add animation class to elements when they come into view
+                entry.target.classList.add('slide-up');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    // Observe sections that should animate
+    document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+    });
+    
+    // Form Validation and Submission
+    const b2bForm = document.getElementById('b2b-form');
+    if (b2bForm) {
+        b2bForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const name = document.getElementById('b2b-name').value.trim();
+            const company = document.getElementById('b2b-company').value.trim();
+            const email = document.getElementById('b2b-email').value.trim();
+            const interest = document.getElementById('b2b-interest').value;
+            
+            if (!name || !company || !email || !interest) {
+                showToast('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Simulate form submission
+            setTimeout(() => {
+                showToast('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+                b2bForm.reset();
+            }, 1000);
+        });
+    }
+    
+    const researchForm = document.querySelector('.research-form');
+    if (researchForm) {
+        researchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('research-name').value.trim();
+            const email = document.getElementById('research-email').value.trim();
+            const file = document.getElementById('research-file').files[0];
+            const link = document.getElementById('research-link').value.trim();
+            
+            if (!name || !email || (!file && !link)) {
+                showToast('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Simulate form submission
+            setTimeout(() => {
+                showToast('Obrigado por compartilhar sua pesquisa! Darlany entrará em contato se necessário.');
+                researchForm.reset();
+            }, 1000);
+        });
+    }
+    
+    const newsletterForm = document.querySelector('.newsletter-form');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('newsletter-email').value.trim();
+            
+            if (!email) {
+                showToast('Por favor, insira um email válido.');
+                return;
+            }
+            
+            // Simulate form submission
+            setTimeout(() => {
+                showToast('Obrigado por assinar nossa newsletter!');
+                newsletterForm.reset();
+            }, 1000);
+        });
+    }
+    
+    // Service Worker Registration (optional)
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js').then(registration => {
+                console.log('ServiceWorker registration successful');
+            }).catch(err => {
+                console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+    }
+});
+        
+    </script>
+</body>
+</html>
